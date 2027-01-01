@@ -778,3 +778,126 @@ p, h1, h2, h3, h4, h5, h6, span, small, label{
 .muted{
   color:var(--muted) !important;
 }
+/* Empty note: highlight the required fields */
+.input-box input.invalid,
+.input-box textarea.invalid{
+  border-color:#ef4444;
+  box-shadow:0 0 0 3px rgba(239,68,68,0.15);
+}
+
+/* MOBILE LAYOUT */
+img{
+  max-width:100%;
+}
+
+@media (max-width: 768px){
+  .header{
+    flex-wrap:wrap;
+    gap:12px;
+    padding:14px 20px;
+  }
+
+  .nav{
+    order:3;
+    width:100%;
+    justify-content:center;
+  }
+
+  .hero{
+    flex-direction:column;
+    align-items:flex-start;
+    padding:48px 20px;
+    gap:40px;
+  }
+
+  .hero-text h1{
+    font-size:36px;
+  }
+
+  .hero-image,
+  .hero-image img,
+  .glow{
+    width:100%;
+  }
+
+  .stats{
+    flex-wrap:wrap;
+  }
+
+  .container,
+  .notes-section,
+  .about-section{
+    padding:32px 20px;
+  }
+
+  .section-header{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:12px;
+  }
+
+  .input-grid{
+    grid-template-columns:1fr;
+  }
+
+  .title{
+    font-size:32px;
+  }
+
+  .glow{
+    left:0;
+  }
+}
+
+/* LIGHT MODE CONTRAST: the dark-only rules above hard-code white text and borders */
+body.light .nav a{
+  color:var(--muted);
+}
+
+body.light .nav a:hover,
+body.light .nav a.active{
+  color:var(--accent);
+}
+
+body.light .btn.ghost{
+  color:var(--text);
+  border-color:var(--border);
+}
+
+body.light .btn.ghost:hover{
+  color:var(--accent);
+  border-color:var(--accent);
+}
+
+body.light .footer-links h4{
+  color:var(--text);
+}
+
+body.light .footer-links a,
+body.light .footer-brand p{
+  color:var(--muted);
+}
+
+body.light .card,
+body.light .stat,
+body.light .feature-card,
+body.light .note-input-card{
+  background:var(--card);
+  border-color:var(--border);
+  box-shadow:0 6px 20px rgba(15,23,42,0.06);
+}
+
+body.light input,
+body.light textarea{
+  background:#ffffff;
+  border-color:var(--border);
+  color:var(--text);
+}
+
+body.light .header{
+  border-bottom-color:var(--border);
+}
+
+body.light .footer{
+  border-top-color:var(--border);
+}
