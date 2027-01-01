@@ -12,18 +12,33 @@ function addNote(){
 
   if(!title || !content) return;
 
+  // A note needs at least a title or some content
+  if(!title.value.trim() && !content.value.trim()){
+    title.classList.add("invalid");
+    content.classList.add("invalid");
+    title.focus();
+    return;
+  }
+
   notes.push({
-    title: title.value,
-    tag: tag.value,
-    content: content.value
+    title: title.value.trim(),
+    tag: tag.value.trim(),
+    content: content.value.trim()
   });
 
   save();
   render();
+  clearInputs();
+}
 
-  title.value = "";
-  tag.value = "";
-  content.value = "";
+function clearInputs(){
+  ["title", "tag", "content"].forEach(id => {
+    const field = document.getElementById(id);
+    if(field){
+      field.value = "";
+      field.classList.remove("invalid");
+    }
+  });
 }
 
 function render(){
@@ -32,18 +47,47 @@ function render(){
 
   box.innerHTML = "";
 
+  // Build cards with textContent so note text is never parsed as HTML
   notes.forEach(n=>{
-    box.innerHTML += `
-      <div class="card">
-        <h3>${n.title}</h3>
-        <small style="color:var(--accent)">${n.tag || "#note"}</small>
-        <p style="color:var(--muted)">${n.content}</p>
-      </div>
-    `;
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const heading = document.createElement("h3");
+    heading.textContent = n.title;
+
+    const tag = document.createElement("small");
+    tag.style.color = "var(--accent)";
+    tag.textContent = n.tag || "#note";
+
+    const text = document.createElement("p");
+    text.style.color = "var(--muted)";
+    text.textContent = n.content;
+
+    card.append(heading, tag, text);
+    box.appendChild(card);
   });
 }
 
 render();
+
+// Ctrl + Enter (Cmd + Enter on macOS) adds the note, as the hint promises
+document.addEventListener("keydown", e => {
+  if(e.key === "Enter" && (e.ctrlKey || e.metaKey) && document.getElementById("notes")){
+    e.preventDefault();
+    addNote();
+  }
+});
+
+// Remove the error outline as soon as the user starts typing
+["title", "content"].forEach(id => {
+  const field = document.getElementById(id);
+  if(field){
+    field.addEventListener("input", () => {
+      document.getElementById("title").classList.remove("invalid");
+      document.getElementById("content").classList.remove("invalid");
+    });
+  }
+});
 
 
 // ===== THEME SYNC FIX (MAIN FIX) =====
@@ -76,7 +120,7 @@ if(toggleBtn){
 // ===== ACTIVE NAV FIX =====
 document.addEventListener("DOMContentLoaded", () => {
   const links = document.querySelectorAll(".nav-link");
-  const page = window.location.pathname.split("/").pop();
+  const page = window.location.pathname.split("/").pop() || "index.html";
 
   links.forEach(link => {
     if(link.getAttribute("href") === page){
