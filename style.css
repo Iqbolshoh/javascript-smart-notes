@@ -769,7 +769,7 @@ body{
   color:var(--text);
 }
 
-/* GLOBAL FIX (ENG MUHIM QISM) */
+/* GLOBAL TEXT COLOR (MOST IMPORTANT PART) */
 p, h1, h2, h3, h4, h5, h6, span, small, label{
   color:var(--text);
 }
